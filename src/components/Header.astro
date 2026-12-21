@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+import Phones from "./Phones.astro";
+import { phones, telegram } from "../data/hotel";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const links = [
+  { href: "#rooms", label: "Номери" },
+  { href: "#water-house", label: "Будинок на воді" },
+  { href: "#bathhouse", label: "Лазня й альтанка" },
+  { href: "#contacts", label: "Як доїхати" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="brand" href="#hero" aria-label="Hotel Shtil — на початок сторінки">
+      <span class="brand__tile"><img src={`${B}img/logo-shtil.svg`} width="31" height="40" alt="" /></span>
+      <span class="brand__word">HOTEL SHTIL<small>Київ · Дніпро</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="W-R003">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--fill btn--sm site-header__tg" href={telegram.href} target="_blank" rel="noopener" data-rec="R-001">
+      <Icon name="tg" /><span>Telegram</span>
+    </a>
+    <a class="icon-btn site-header__call" href={phones[0].href} aria-label={`Подзвонити: ${phones[0].label}`} data-rec="R-001">
+      <Icon name="phone" />
+    </a>
+    <details class="menu" data-menu>
+      <summary class="menu__toggle"><span class="menu__bars" aria-hidden="true"></span>Меню</summary>
+      <div class="menu__panel">
+        <nav aria-label="Меню">
+          <ul class="menu__list">
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="menu__contacts">
+          <Phones />
+          <a class="btn btn--fill btn--block" href={telegram.href} target="_blank" rel="noopener"><Icon name="tg" /><span>Написати в Telegram</span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import Horizon from "./Horizon.astro";
+import { stayHours } from "../data/hotel";
+// The New Year block is valid until 02.01.2027 (B-F012): remove it after that date.
+---
+<Section id="stay" class="stay">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Перед приїздом</h2>
+    </div>
+    <Horizon />
+    <div class="stay__grid">
+      <div class="stay__cell stay__cell--time">
+        <h3>Заїзд і виїзд</h3>
+        <p class="stay__time"><span>заїзд з</span> {stayHours.checkin}</p>
+        <p class="stay__time"><span>виїзд до</span> {stayHours.checkout}</p>
+      </div>
+      <div class="stay__cell">
+        <h3>У номерах</h3>
+        <ul class="stay__list">
+          <li>Кондиціонер</li>
+          <li>Холодильник</li>
+          <li>Чайник</li>
+          <li>Мікрохвильова піч</li>
+          <li>Кухонне приладдя</li>
+        </ul>
+        <p class="stay__small">У Студіо, Стандарті й Люксі.</p>
+      </div>
+      <div class="stay__cell stay__cell--ny" data-rec="R-012">
+        <h3>Новий рік 2026–2027</h3>
+        <p>Мінімум 2 ночі: обов'язково ночі 31.12 → 01.01 і 01.01 → 02.01, виїзд не раніше 02.01.2027.</p>
+        <p>Ніч на 31 грудня — подвійний тариф, 1 січня — звичайний.</p>
+      </div>
+    </div>
+  </div>
+</Section>

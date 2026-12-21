@@ -1,0 +1,38 @@
+---
+import Section from "./Section.astro";
+import Horizon from "./Horizon.astro";
+import Phones from "./Phones.astro";
+import Icon from "./Icon.astro";
+import { address, telegram, email, mapUrl } from "../data/hotel";
+---
+<Section id="contacts" class="contacts" rec="R-005,R-011">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Як доїхати і зв'язатися</h2>
+    </div>
+    <Horizon />
+    <div class="contacts__where">
+      <p class="contacts__addr">{address.line1}</p>
+      <div class="contacts__route">
+        <p class="contacts__city">{address.line2}</p>
+        <a class="btn btn--line" href={mapUrl} target="_blank" rel="noopener"><Icon name="pin" /><span>Маршрут у Google Maps</span></a>
+      </div>
+    </div>
+    <div class="contacts__three">
+      <div class="contacts__cell">
+        <h3>Telegram</h3>
+        <a class="contacts__big" href={telegram.href} target="_blank" rel="noopener">{telegram.handle}</a>
+        <p class="contacts__note">Лазню й альтанку бронюють через адміністратора: напишіть дату, час і кількість гостей.</p>
+        <a class="btn btn--fill" href={telegram.href} target="_blank" rel="noopener"><Icon name="tg" /><span>Написати в Telegram</span><Icon name="arrow" /></a>
+      </div>
+      <div class="contacts__cell">
+        <h3>Телефони</h3>
+        <Phones class="phones--big phones--stack" />
+      </div>
+      <div class="contacts__cell">
+        <h3>E-mail</h3>
+        <a class="contacts__mail" href={email.href} data-rec="R-011">{email.label}</a>
+      </div>
+    </div>
+  </div>
+</Section>

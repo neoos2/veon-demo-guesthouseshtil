@@ -1,0 +1,13 @@
+---
+// Every number is its own tel: link with a visible marker before it, so neighbours never merge
+// and the marker never ends a line (marker + number are one unbreakable item).
+import { phones } from "../data/hotel";
+interface Props { class?: string; label?: boolean; }
+const { class: cls, label = true } = Astro.props;
+---
+<p class:list={["phones", cls]}>
+  {label && <span class="phones__label">Тел.:</span>}
+  {phones.map((p, i) => (
+    <span class="phones__item">{(i > 0 || cls?.includes("phones--stack")) && <span class="phones__sep" aria-hidden="true">·</span>}<a class="phones__link" href={p.href}>{p.label}</a></span>
+  ))}
+</p>

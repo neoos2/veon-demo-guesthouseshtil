@@ -1,0 +1,7 @@
+---
+// The brass horizon line under a section heading. The line is a child of the [data-reveal] wrapper,
+// so only the child is transformed; the heading itself is never hidden.
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<div class:list={["horizon", cls]} data-reveal aria-hidden="true"><span></span></div>

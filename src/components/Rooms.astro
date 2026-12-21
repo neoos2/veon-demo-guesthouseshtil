@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import Horizon from "./Horizon.astro";
+import Pic from "./Pic.astro";
+import Price from "./Price.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { rooms, telegram, stayHours, note } from "../data/hotel";
+---
+<Section id="rooms" class="rooms" rec="R-002,GA-R002">
+  <div class="container">
+    <div class="sec-head rooms__head">
+      <h2 class="sec-title">Номери над водою</h2>
+      <div class="days" data-days data-rec="R-002,GA-R002">
+        <div class="days__switch" role="group" aria-label="Ціни на дні тижня">
+          <button type="button" class="days__btn" data-day="wk" aria-pressed="true">Пн–чт</button>
+          <button type="button" class="days__btn" data-day="we" aria-pressed="false">Пт–нд</button>
+        </div>
+        <p class="days__hint">Ціна за добу. Ширина кадру — площа номера.</p>
+        <p class="visually-hidden" aria-live="polite" data-days-status></p>
+      </div>
+    </div>
+    <Horizon class="horizon--flush rooms__line" />
+    <ol class="rooms__list" data-rec="R-004,W-R002">
+      {rooms.map((r) => (
+        <li class="room" style={`--area:${r.area}`}>
+          <div class="room__frame">
+            <Pic name={r.img} alt={r.alt} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 55vw, 100vw" focus={r.focus} />
+          </div>
+          <div class="room__body">
+            <h3 class="room__name">{r.name}</h3>
+            <p class="room__meta"><span>{r.area}&nbsp;м²</span> · <span>{r.guests}</span></p>
+            <p class="room__note">{r.note}</p>
+            <Price weekday={r.weekday} weekend={r.weekend} unit="за добу" />
+            <FutureLink note={note} class="room__more">Детальніше про номер</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="rooms__foot">
+      <p class="rooms__hours">Заїзд з {stayHours.checkin}, виїзд до {stayHours.checkout}</p>
+      <a class="btn btn--fill" href={telegram.href} target="_blank" rel="noopener"><Icon name="tg" /><span>Запитати дати в Telegram</span><Icon name="arrow" /></a>
+    </div>
+  </div>
+</Section>

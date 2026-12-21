@@ -1,0 +1,49 @@
+---
+import Section from "./Section.astro";
+import Horizon from "./Horizon.astro";
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+import { bathhouse, gazebo, telegram } from "../data/hotel";
+---
+<Section id="bathhouse" class="night">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Лазня на дровах і&nbsp;альтанка на березі</h2>
+      <div class="night__intro">
+        <p class="sec-lead">Вечірній відпочинок на кілька годин. Дату й час погоджує адміністратор — у Telegram або телефоном.</p>
+        <a class="btn btn--line-light" href={telegram.href} target="_blank" rel="noopener"><Icon name="tg" /><span>Узгодити час у Telegram</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+    <Horizon />
+    <div class="night__grid">
+      <article class="night__item night__item--bath">
+        <div class="night__frame">
+          <Pic name="bathhouse" alt="Кімната відпочинку лазні: дерев'яні стіни, шкіряний диван і стіл" sizes="(min-width: 1000px) 50vw, 100vw" focus="50% 55%" />
+        </div>
+        <div class="night__body">
+          <h3 class="night__name">Лазня на дровах</h3>
+          <p class="night__text">Затишна лазня, кімната відпочинку та зона барбекю для вашої компанії. До 6 осіб, оплата погодинно.</p>
+          <dl class="night__prices">
+            {bathhouse.prices.map((p) => (
+              <div class="night__price" data-match={p.match}><dt>{p.day}</dt><dd>{p.value}<span>/год</span></dd></div>
+            ))}
+          </dl>
+          <p class="night__terms">За попереднім записом</p>
+        </div>
+      </article>
+      <article class="night__item night__item--gazebo">
+        <div class="night__frame">
+          <Pic name="gazebo" alt="Альтанка на березі під вербою" sizes="(min-width: 1000px) 34vw, 100vw" focus="50% 60%" />
+        </div>
+        <div class="night__body">
+          <h3 class="night__name">Альтанка на березі</h3>
+          <p class="night__text">Окрема зона біля Дніпра для 10–14 гостей: великий стіл, мангальна зона, холодильник, вода, світло, туалет.</p>
+          <dl class="night__prices">
+            <div class="night__price"><dt>За подію</dt><dd>{gazebo.price}</dd></div>
+          </dl>
+          <p class="night__terms">Бронювання через адміністратора</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</Section>

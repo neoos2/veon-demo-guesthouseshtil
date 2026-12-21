@@ -1,0 +1,38 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Phones from "./Phones.astro";
+import { address, telegram, email, mapUrl, stayHours, futurePages, note } from "../data/hotel";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <a class="brand" href="#hero" aria-label="Hotel Shtil — на початок сторінки">
+        <span class="brand__tile"><img src={`${B}img/logo-shtil.svg`} width="31" height="40" alt="" /></span>
+        <span class="brand__word">HOTEL SHTIL<small>Київ · Дніпро</small></span>
+      </a>
+      <p class="site-footer__text">Готель «Штиль» на березі Дніпра.</p>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__h">Адреса</p>
+      <p class="site-footer__text">{address.line1}<br />{address.line2}</p>
+      <a class="site-footer__link" href={mapUrl} target="_blank" rel="noopener">Маршрут у Google Maps</a>
+      <p class="site-footer__text">Заїзд з {stayHours.checkin} · виїзд до {stayHours.checkout}</p>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__h">Зв'язок</p>
+      <Phones class="phones--stack" />
+      <a class="site-footer__link" href={telegram.href} target="_blank" rel="noopener">Telegram {telegram.handle}</a>
+      <a class="site-footer__link" href={email.href}>{email.label}</a>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__h">Розділи</p>
+      <ul class="site-footer__future">
+        {futurePages.map((p) => <li><FutureLink note={note}>{p}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>© 2026 Hotel Shtil</p>
+  </div>
+</footer>

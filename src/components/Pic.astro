@@ -1,0 +1,24 @@
+---
+// Responsive client photo: WebP srcset from public/img, explicit size, lazy below the first screen.
+import { images } from "../data/images";
+interface Props { name: string; alt: string; sizes: string; class?: string; eager?: boolean; focus?: string; }
+const { name, alt, sizes, class: cls, eager = false, focus } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const m = images[name];
+if (!m) throw new Error(`unknown image ${name}`);
+const srcset = m.widths.map((x) => `${B}img/${name}-${x}.webp ${x}w`).join(", ");
+const src = `${B}img/${name}-${m.widths[m.widths.length - 1]}.webp`;
+---
+<img
+  class={cls}
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  width={m.w}
+  height={m.h}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : undefined}
+  decoding={eager ? "sync" : "async"}
+  style={focus ? `object-position:${focus}` : undefined}
+/>

@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Rooms from "../components/Rooms.astro";
+import WaterHouse from "../components/WaterHouse.astro";
+import Bathhouse from "../components/Bathhouse.astro";
+import Shore from "../components/Shore.astro";
+import Stay from "../components/Stay.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  name: "Hotel Shtil — готель «Штиль»",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Воскресенські Сади, Садова 209, ділянка 1",
+    addressLocality: "Київ",
+    addressRegion: "Дніпровський район",
+    addressCountry: "UA",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 50.486594, longitude: 30.562822 },
+  telephone: ["+380636416363", "+380686416363", "+380956416363"],
+  email: "gdshtil@gmail.com",
+  checkinTime: "14:00",
+  checkoutTime: "12:00",
+  priceRange: "2000–4500 UAH",
+  sameAs: ["https://t.me/Shtil_Hotel"],
+};
+---
+<Base
+  lang="uk"
+  title="Готель «Штиль» на Дніпрі, Київ — номери, будинок на воді, лазня"
+  description="Готель на березі Дніпра у Воскресенських Садах, Київ: номери з видом на воду від 2 000 грн, будинок на воді, лазня на дровах, альтанка. Telegram @Shtil_Hotel."
+>
+  <script slot="head" type="application/ld+json" data-rec="R-005,SE-R002" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Rooms />
+  <WaterHouse />
+  <Bathhouse />
+  <Shore />
+  <Stay />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

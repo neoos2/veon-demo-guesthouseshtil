@@ -1,0 +1,24 @@
+---
+import Section from "./Section.astro";
+import Horizon from "./Horizon.astro";
+import Pic from "./Pic.astro";
+---
+<Section id="shore" class="shore">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="sec-title">Берег</h2>
+      <p class="sec-lead">Що є на території, крім номера.</p>
+    </div>
+    <Horizon class="horizon--flush" />
+    <div class="shore__grid">
+      <ul class="shore__list">
+        <li><h3>Приватний пляж</h3><p>Вода поруч, ранковий спокій та заходи сонця над Дніпром.</p></li>
+        <li><h3>Бар і кухня</h3><p>Напої, сніданки, кава — просто на території.</p></li>
+        <li><h3>Зона барбекю</h3><p>Мангальна зона на території — для вечора з компанією.</p></li>
+      </ul>
+      <div class="shore__photo">
+        <Pic name="facade" alt="Будинок готелю «Штиль» з балконами і газон перед ним" sizes="(min-width: 1000px) 40vw, 100vw" focus="50% 40%" />
+      </div>
+    </div>
+  </div>
+</Section>

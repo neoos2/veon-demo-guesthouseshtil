@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import Horizon from "./Horizon.astro";
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+import { waterHouse, telegram, phones } from "../data/hotel";
+---
+<Section id="water-house" class="wh" rec="R-002,W-R001">
+  <div class="container wh__top">
+    <h2 class="sec-title wh__title">Будинок просто на&nbsp;воді</h2>
+    <p class="wh__intro">Двоповерховий будинок із великою терасою над Дніпром.</p>
+  </div>
+  <Horizon class="horizon--bleed horizon--flush" />
+  <div class="wh__band">
+    <div class="container wh__grid">
+      <div class="wh__photo">
+        <Pic name="water-house" alt="Двоповерховий будинок на воді біля причалу на Дніпрі" sizes="(min-width: 1000px) 45vw, 100vw" focus="50% 55%" />
+      </div>
+      <div class="wh__text">
+        <p class="wh__lead">Дві спальні, велика вітальня, кухня і власна лазня.</p>
+        <p class="wh__guests"><span>до 6 гостей із ночівлею</span><span>до 10 — удень</span></p>
+        <dl class="wh__prices">
+          {waterHouse.prices.map((p) => (
+            <div class="wh__price" data-match={p.match}>
+              <dt>{p.day}</dt>
+              <dd>{p.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="wh__unit">Ціна за добу. Субота — окремий тариф.</p>
+        <div class="wh__actions">
+          <a class="btn btn--light" href={phones[0].href}><Icon name="phone" /><span>Подзвонити</span></a>
+          <a class="btn btn--line-light" href={telegram.href} target="_blank" rel="noopener"><Icon name="tg" /><span>Написати в Telegram</span></a>
+        </div>
+      </div>
+      <div class="wh__inside">
+        <Pic name="water-house-living" alt="Вітальня будинку на воді: диван, обідній стіл і телевізор" sizes="(min-width: 1000px) 45vw, 100vw" focus="50% 55%" />
+      </div>
+    </div>
+  </div>
+</Section>

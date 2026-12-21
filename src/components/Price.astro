@@ -1,0 +1,11 @@
+---
+// Two prices for one item. Without scripts both are visible with their days;
+// the day switch (src/scripts/days.ts) shows the selected one.
+interface Props { weekday: string; weekend: string; unit: string; }
+const { weekday, weekend, unit } = Astro.props;
+---
+<p class="price" data-price>
+  <span class="price__item" data-d="wk"><span class="price__day">Пн–чт</span> <span class="price__v">{weekday}</span></span>
+  <span class="price__item" data-d="we"><span class="price__day">Пт–нд</span> <span class="price__v">{weekend}</span></span>
+  <span class="price__unit">{unit}</span>
+</p>

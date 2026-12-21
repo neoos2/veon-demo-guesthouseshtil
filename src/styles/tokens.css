@@ -1,0 +1,59 @@
+/* Hallmark · shape: горизонт · genre: atmospheric · theme: custom · job: book · idea: "Штиль — рівна лінія води: усе стоїть на горизонті Дніпра" · vibe: "світла тиша над водою, точна латунь" · paper: #E4E9E6 · accent: #C49A4E · display: Geologica · body: Golos Text · hero: H1 над латунною лінією, панорама тераси під нею · nav: світла шапка, 4 якорі + Telegram · footer: світлий практичний · imagery: client photos · signature: номери в масштабі площі + перемикач днів · axes: light/geometric-sans/chromatic-amber · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (imagery is phone photos of the client), kept straight crops, one treatment, no overlays */
+/* Client design tokens — only from design/concept.md (veon-concept colors and fonts). */
+:root {
+  /* colour roles */
+  --color-bg: #E4E9E6;
+  --color-surface: #F1F4F1;
+  --color-text: #112220;
+  --color-muted: #46554F;
+  --color-primary: #1D3B3A;
+  --color-on-primary: #F1F4F1;
+  --color-accent: #C49A4E;
+  --color-accent-ink: #7A561C;
+  --color-border: #6F7E78;
+  --color-night: #112220;
+  --color-on-night: #E4E9E6;
+  --color-on-night-muted: #A9B6B1;
+  --color-focus: #1D3B3A;
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --fs-h1: clamp(40px, 6.2vw, 88px);
+  --fs-h2: clamp(30px, 3.6vw, 52px);
+  --fs-h3: clamp(22px, 1.6vw, 24px);
+  --fs-body: clamp(16px, 0.95rem + 0.15vw, 17px);
+  --fs-small: 14px;
+  --fs-price: 22px;
+  --lh-h1: 1.04;
+  --lh-h2: 1.08;
+  --lh-h3: 1.2;
+  --lh-body: 1.6;
+  --lh-small: 1.45;
+
+  /* space: multiples of 8 */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  --s6: 104px;
+  --s7: 160px;
+  --space: clamp(20px, 5vw, 64px);
+  --container: 1240px;
+  --horizon: clamp(56px, 7vw, 96px);
+  --section: clamp(64px, 9vw, 128px);
+  --header-h: 64px;
+
+  /* shape and motion */
+  --radius: 4px;
+  --radius-pill: 999px;
+  --tap: 48px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 700ms;
+  --dur-fast: 200ms;
+}
+@media (min-width: 1000px) {
+  :root { --header-h: 76px; }
+}

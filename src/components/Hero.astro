@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram } from "../data/hotel";
+import { images } from "../data/images";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const set = (n: string) => images[n].widths.map((w) => `${B}img/${n}-${w}.webp ${w}w`).join(", ");
+const wide = images["hero-wide"];
+const tall = images["hero-tall"];
+---
+<section id="hero" class="hero" data-rec="R-001,R-015,SE-R001">
+  <div class="container hero__sky">
+    <h1 class="hero__title">Готель «Штиль» на березі Дніпра в&nbsp;Києві</h1>
+    <div class="hero__side">
+      <p class="hero__lead">Номери з терасами, будинок на воді, лазня на дровах. Місто поруч — відчуття, ніби далеко.</p>
+      <div class="hero__actions" data-rec="GA-R001,MA-R001">
+        <a class="btn btn--fill" href={telegram.href} target="_blank" rel="noopener"><Icon name="tg" /><span>Написати в Telegram</span></a>
+        <a class="btn btn--line" href={phones[0].href}><Icon name="phone" /><span>Подзвонити</span></a>
+      </div>
+      <p class="hero__place"><Icon name="pin" />Воскресенські Сади, Дніпровський район</p>
+    </div>
+  </div>
+  <div class="hero__line" aria-hidden="true"><span></span></div>
+  <div class="hero__water">
+    <picture>
+      <source media="(max-width: 699px)" srcset={set("hero-tall")} sizes="100vw" width={tall.w} height={tall.h} />
+      <img
+        src={`${B}img/hero-wide-1280.webp`}
+        srcset={set("hero-wide")}
+        sizes="100vw"
+        width={wide.w}
+        height={wide.h}
+        alt="Тераса готелю над Дніпром на заході сонця: крісла, підвісна гойдалка і річка до горизонту"
+        fetchpriority="high"
+        loading="eager"
+        decoding="sync"
+      />
+    </picture>
+  </div>
+</section>
